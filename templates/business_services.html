@@ -1,0 +1,203 @@
+{% extends "base_business.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:25px;">
+        <h2>Available Plans</h2>
+
+        <!-- TOGGLE -->
+        <div>
+            <label><input type="radio" name="planType" value="quarter" checked> Quarterly</label>
+            <label style="margin-left:15px;"><input type="radio" name="planType" value="half"> Half-yearly</label>
+            <label style="margin-left:15px;"><input type="radio" name="planType" value="annual"> Annual</label>
+        </div>
+    </div>
+
+    <!-- GRID -->
+    <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:25px;">
+
+        <!-- PLAN CARD -->
+        <div class="card plan-card">
+
+            <div class="saving">Total Savings ₹2,940</div>
+
+            <h2>Starter Plan</h2>
+
+            <p class="price" 
+               data-quarter="₹2,499 / 3 months"
+               data-half="₹4,799 / 6 months"
+               data-annual="₹8,172 / year">
+               ₹2,499 / 3 months
+            </p>
+
+            <a href="/buy-plan/starter?type=quarter">
+                <button class="buy-btn">Buy now</button>
+            </a>
+
+            <hr>
+
+            <ul>
+                <li>100 Mbps speed</li>
+                <li>Unlimited data</li>
+                <li>1 Voice line</li>
+                <li>Basic support</li>
+            </ul>
+
+        </div>
+
+        <!-- PLAN 2 -->
+        <div class="card plan-card">
+
+            <div class="saving">Total Savings ₹4,550</div>
+
+            <h2>Business Plan</h2>
+
+            <p class="price"
+               data-quarter="₹3,499 / 3 months"
+               data-half="₹6,999 / 6 months"
+               data-annual="₹10,212 / year">
+               ₹3,499 / 3 months
+            </p>
+
+            <a href="/buy-plan/business?type=quarter">
+                <button class="buy-btn">Buy now</button>
+            </a>
+
+            <hr>
+
+            <ul>
+                <li>200 Mbps speed</li>
+                <li>Unlimited data</li>
+                <li>2 Voice lines</li>
+                <li>Priority support</li>
+            </ul>
+
+        </div>
+
+        <!-- PLAN 3 -->
+        <div class="card plan-card">
+
+            <div class="saving">Total Savings ₹7,250</div>
+
+            <h2>Enterprise Plan</h2>
+
+            <p class="price"
+               data-quarter="₹5,999 / 3 months"
+               data-half="₹11,499 / 6 months"
+               data-annual="₹15,312 / year">
+               ₹5,999 / 3 months
+            </p>
+
+            <a href="/buy-plan/enterprise?type=quarter">
+                <button class="buy-btn">Buy now</button>
+            </a>
+
+            <hr>
+
+            <ul>
+                <li>500 Mbps speed</li>
+                <li>Unlimited data</li>
+                <li>5 Voice lines</li>
+                <li>Dedicated support</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- JS FOR SWITCHING -->
+<script>
+
+const radios = document.querySelectorAll('input[name="planType"]');
+const prices = document.querySelectorAll('.price');
+const buttons = document.querySelectorAll('.buy-btn');
+
+radios.forEach(radio => {
+    radio.addEventListener('change', () => {
+
+        prices.forEach((price, index) => {
+
+            let selectedType = radio.value;
+
+            if (selectedType === "quarter") {
+                price.innerText = price.getAttribute("data-quarter");
+            }
+            else if (selectedType === "half") {
+                price.innerText = price.getAttribute("data-half");
+            }
+            else {
+                price.innerText = price.getAttribute("data-annual");
+            }
+
+            // 🔥 UPDATE BUY LINK DYNAMICALLY
+            let planType = selectedType;
+            let parent = price.closest('.plan-card');
+            let link = parent.querySelector('a');
+
+            let planName = parent.querySelector('h2').innerText.toLowerCase();
+
+            if (planName.includes("starter")) {
+                link.href = `/buy-plan/starter?type=${planType}`;
+            }
+            else if (planName.includes("business")) {
+                link.href = `/buy-plan/business?type=${planType}`;
+            }
+            else {
+                link.href = `/buy-plan/enterprise?type=${planType}`;
+            }
+
+        });
+
+    });
+});
+
+</script>
+
+<style>
+
+/* SMALL UI POLISH */
+
+.plan-card {
+    border-radius: 18px;
+}
+
+.saving {
+    background: #dcfce7;
+    color: #166534;
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+}
+
+.price {
+    color: gray;
+    margin: 10px 0;
+}
+
+.buy-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.buy-btn:hover {
+    background: #1d4ed8;
+}
+
+ul {
+    padding-left: 18px;
+    line-height: 1.8;
+}
+
+</style>
+
+{% endblock %}

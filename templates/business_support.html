@@ -1,0 +1,157 @@
+{% extends "base_business.html" %}
+
+{% block content %}
+
+<!-- GOOGLE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<div class="container" style="font-family:'Poppins', sans-serif;">
+
+    <!-- HEADER -->
+    <div style="margin-bottom:25px;">
+        <h2>Support Center</h2>
+        <p style="color:#6b7280;">Need help? Choose how you'd like to connect with us.</p>
+    </div>
+
+    <!-- MAIN CARD -->
+    <div class="main-card">
+
+        <div class="grid">
+
+            <!-- REQUEST -->
+            <div class="support-card">
+                <div class="icon blue">
+                    📋
+                </div>
+                <h4>Submit a Request</h4>
+                <p>Create a support ticket and track resolution progress in real-time.</p>
+
+                <a href="/business_service_request">
+                    <button class="btn-outline">Open Ticket</button>
+                </a>
+            </div>
+
+            <!-- CALLBACK -->
+            <div class="support-card">
+                <div class="icon pink">
+                    📞
+                </div>
+                <h4>Request a Call</h4>
+                <p>Schedule a call and our support team will reach out to you shortly.</p>
+
+                <button class="btn-outline">Request Call</button>
+            </div>
+
+            <!-- EMAIL -->
+            <div class="support-card">
+                <div class="icon purple">
+                    ✉
+                </div>
+                <h4>Email Support</h4>
+                <p>Send us your query anytime — we usually respond within a few hours.</p>
+
+                <p class="info">support@telesmart.in</p>
+            </div>
+
+            <!-- CALL -->
+            <div class="support-card">
+                <div class="icon green">
+                    ☎
+                </div>
+                <h4>Talk to Us</h4>
+
+                <p>Main Helpline: <span class="link">1800-500-111</span></p>
+                <p>Enterprise Support: <span class="link">1800-500-222</span></p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- STYLES -->
+<style>
+
+.main-card {
+    background: white;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.support-card {
+    background: #f9fafb;
+    padding: 20px;
+    border-radius: 14px;
+    transition: 0.25s;
+    position: relative;
+}
+
+.support-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:18px;
+    margin-bottom:10px;
+}
+
+/* ICON COLORS */
+.blue { background:#dbeafe; }
+.pink { background:#fce7f3; }
+.purple { background:#ede9fe; }
+.green { background:#dcfce7; }
+
+.support-card h4 {
+    margin-bottom:6px;
+}
+
+.support-card p {
+    color:#6b7280;
+    font-size:14px;
+}
+
+.btn-outline {
+    margin-top:12px;
+    padding:8px 16px;
+    border-radius:20px;
+    border:1px solid #2563eb;
+    color:#2563eb;
+    background:transparent;
+    cursor:pointer;
+    font-size:13px;
+}
+
+.btn-outline:hover {
+    background:#2563eb;
+    color:white;
+}
+
+.info {
+    margin-top:10px;
+    font-weight:500;
+    color:#111827;
+}
+
+.link {
+    color:#2563eb;
+    font-weight:500;
+}
+
+</style>
+
+{% endblock %}

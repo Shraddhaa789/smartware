@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+.plan-container {
+    display: flex;
+    gap: 25px;
+}
+
+/* LEFT PANEL */
+.plan-sidebar {
+    width: 220px;
+    background: #f1f5f9;
+    border-radius: 15px;
+    padding: 10px;
+}
+
+.plan-sidebar div {
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-bottom: 8px;
+}
+
+.plan-sidebar div.active {
+    background: #dbeafe;
+    font-weight: 600;
+}
+
+.plan-sidebar div:hover {
+    background: #e2e8f0;
+}
+
+/* RIGHT SIDE */
+.plan-content {
+    flex: 1;
+}
+
+.plan-card-new {
+    background: #e5e7eb;
+    border-radius: 20px;
+    padding: 20px;
+    width: 380px;
+    margin-bottom: 20px;
+}
+
+.plan-card-new h3 {
+    font-weight: bold;
+}
+
+.plan-btn {
+    margin-top: 15px;
+    background: #1d4ed8;
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 12px;
+    border-radius: 25px;
+}
+</style>
+
+<div class="top-bar">
+<h5>Best Offers</h5>
+</div>
+
+<div class="plan-container">
+
+<!-- LEFT CATEGORY -->
+<div class="plan-sidebar">
+
+<div onclick="loadPlans('best')" class="active" id="cat-best">Best Offers</div>
+<div onclick="loadPlans('annual')" id="cat-annual">Annual</div>
+<div onclick="loadPlans('semi')" id="cat-semi">Semi-Annual</div>
+<div onclick="loadPlans('quarter')" id="cat-quarter">Quarterly</div>
+<div onclick="loadPlans('monthly')" id="cat-monthly">Monthly</div>
+<div onclick="loadPlans('isd')" id="cat-isd">ISD</div>
+<div onclick="loadPlans('data')" id="cat-data">Data Sachet</div>
+
+</div>
+
+<!-- RIGHT PLANS -->
+<div class="plan-content" id="plan-content">
+
+</div>
+
+</div>
+
+<script>
+
+/* ACTIVE CATEGORY */
+function setActive(id){
+    document.querySelectorAll(".plan-sidebar div").forEach(el=>el.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+/* PLAN TEMPLATES */
+function planCard(price, validity, speed){
+    return `
+    <div class="plan-card-new">
+        <h3>${price}</h3>
+        <p>Validity: ${validity}</p>
+        <p>Speed: ${speed}</p>
+        <button class="plan-btn">Book Now</button>
+    </div>`;
+}
+
+/* LOAD PLANS */
+function loadPlans(type){
+
+    if(type==='best'){
+        setActive('cat-best');
+        document.getElementById("plan-content").innerHTML = `
+        <h6>30 Mbps</h6>
+        ${planCard('₹888 x 3','3 Months','30 Mbps')}
+        ${planCard('₹699','2 Months','30 Mbps')}
+        `;
+
+    } else if(type==='annual'){
+        setActive('cat-annual');
+        document.getElementById("plan-content").innerHTML = `
+        ${planCard('₹4999','12 Months','100 Mbps')}
+        ${planCard('₹3999','12 Months','60 Mbps')}
+        `;
+
+    } else if(type==='semi'){
+        setActive('cat-semi');
+        document.getElementById("plan-content").innerHTML = `
+        ${planCard('₹2999','6 Months','80 Mbps')}
+        ${planCard('₹2499','6 Months','50 Mbps')}
+        `;
+
+    } else if(type==='quarter'){
+        setActive('cat-quarter');
+        document.getElementById("plan-content").innerHTML = `
+        ${planCard('₹1499','3 Months','60 Mbps')}
+        ${planCard('₹1299','3 Months','40 Mbps')}
+        `;
+
+    } else if(type==='monthly'){
+        setActive('cat-monthly');
+        document.getElementById("plan-content").innerHTML = `
+        ${planCard('₹599','1 Month','50 Mbps')}
+        ${planCard('₹499','1 Month','30 Mbps')}
+        `;
+
+    } else if(type==='isd'){
+        setActive('cat-isd');
+        document.getElementById("plan-content").innerHTML = `
+        ${planCard('₹99','ISD Pack','Basic')}
+        ${planCard('₹199','ISD Pack','Premium')}
+        `;
+
+    } else if(type==='data'){
+        setActive('cat-data');
+        document.getElementById("plan-content").innerHTML = `
+        ${planCard('₹49','1GB','4G')}
+        ${planCard('₹99','2GB','4G')}
+        `;
+    }
+}
+
+/* DEFAULT LOAD */
+loadPlans('best');
+
+</script>
+
+{% endblock %}

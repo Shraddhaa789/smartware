@@ -1,0 +1,248 @@
+{% extends "base_business.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div style="margin-bottom:25px;">
+        <h2 style="margin:0;">Business Account</h2>
+        <p style="color:#6b7280;">Manage your company profile and account settings</p>
+    </div>
+
+    <!-- CARD -->
+    <div class="card-box">
+
+        <div class="profile-layout">
+
+            <!-- PROFILE CIRCLE -->
+            <div class="avatar">
+                {{ user[0][0]|upper }}
+            </div>
+
+            <!-- FORM -->
+            <div class="form-section">
+
+                <!-- NAME -->
+                <label>Name</label>
+                <input type="text" value="{{ user[0] }}" readonly class="input">
+
+                <!-- EMAIL -->
+                <label>Email</label>
+                <input type="text" value="{{ user[1] }}" readonly class="input">
+
+                <!-- FORM -->
+                <form action="/save-business_profile" method="POST" id="profileForm">
+
+                    <label>Company Name <span class="req">*</span></label>
+                    <input type="text" name="company"
+                        value="{{ business[0] if business else '' }}"
+                        class="input required-field" required>
+
+                    <label>GST Number <span class="req">*</span></label>
+                    <input type="text" name="gst"
+                        value="{{ business[1] if business else '' }}"
+                        class="input required-field" required>
+
+                    <label>Business Address <span class="req">*</span></label>
+                    <input type="text" name="address"
+                        value="{{ business[2] if business else '' }}"
+                        class="input required-field" required>
+
+                    <div class="row">
+                        <div>
+                            <label>City <span class="req">*</span></label>
+                            <input type="text" name="city"
+                                value="{{ business[3] if business else '' }}"
+                                class="input required-field" required>
+                        </div>
+
+                        <div>
+                            <label>State <span class="req">*</span></label>
+                            <input type="text" name="state"
+                                value="{{ business[4] if business else '' }}"
+                                class="input required-field" required>
+                        </div>
+                    </div>
+
+                    <!-- SAVE -->
+                    <button class="main-btn" id="saveBtn" disabled>
+                        Save Changes
+                    </button>
+
+                </form>
+
+                <!-- MOBILE -->
+                <label>
+                    Mobile Number
+                    {% if user[3] %}
+                        <span class="verified">✔ Verified</span>
+                    {% endif %}
+                </label>
+
+                <form action="/send_otp" method="POST">
+                    <div class="row">
+                        <input type="text" name="mobile" placeholder="Enter mobile number" required class="input">
+                        <button class="verify-btn">Verify</button>
+                    </div>
+                </form>
+
+                <!-- PASSWORD -->
+                <button onclick="togglePassword()" class="toggle-btn">
+                    Change Password
+                </button>
+
+                <div id="passwordBox" style="display:none; margin-top:10px;">
+
+                    <form action="/change_password" method="POST">
+
+                        <label>New Password</label>
+                        <input type="password" name="new_password" required class="input">
+
+                        <label>Confirm Password</label>
+                        <input type="password" name="confirm_password" required class="input">
+
+                        <button class="main-btn">Update Password</button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- SCRIPT -->
+<script>
+
+function togglePassword(){
+    let box = document.getElementById("passwordBox");
+    box.style.display = box.style.display === "none" ? "block" : "none";
+}
+
+// enable button
+const inputs = document.querySelectorAll(".required-field");
+const saveBtn = document.getElementById("saveBtn");
+
+function checkFields() {
+    let filled = true;
+
+    inputs.forEach(i => {
+        if (i.value.trim() === "") filled = false;
+    });
+
+    saveBtn.disabled = !filled;
+    saveBtn.style.opacity = filled ? "1" : "0.6";
+}
+
+inputs.forEach(i => i.addEventListener("input", checkFields));
+window.onload = checkFields;
+
+</script>
+
+<!-- STYLES -->
+<style>
+
+.card-box {
+    background: white;
+    padding: 30px;
+    border-radius: 16px;
+    max-width: 850px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+.profile-layout {
+    display: flex;
+    gap: 30px;
+}
+
+.avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#2563eb,#1d4ed8);
+    color: white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:32px;
+    font-weight:600;
+}
+
+.form-section {
+    flex: 1;
+}
+
+.input {
+    width: 100%;
+    padding: 11px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+    margin-bottom: 15px;
+    margin-top: 5px;
+    transition: 0.2s;
+}
+
+.input:focus {
+    border-color: #2563eb;
+    outline: none;
+    box-shadow: 0 0 0 2px #dbeafe;
+}
+
+.row {
+    display:flex;
+    gap:12px;
+    align-items:center;
+}
+
+.req {
+    color: red;
+    font-size: 14px;
+}
+
+.verified {
+    color:#16a34a;
+    font-size:13px;
+}
+
+.main-btn {
+    background: linear-gradient(135deg,#2563eb,#1d4ed8);
+    color: white;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 10px;
+    font-weight: 500;
+}
+
+.main-btn:hover {
+    opacity: 0.9;
+}
+
+.verify-btn {
+    background: #16a34a;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 10px;
+}
+
+.toggle-btn {
+    background:#f1f5f9;
+    border:none;
+    padding:10px;
+    border-radius:10px;
+    width:100%;
+    text-align:left;
+    margin-top:15px;
+    cursor:pointer;
+}
+
+</style>
+
+{% endblock %}

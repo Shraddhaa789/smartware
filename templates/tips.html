@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+.tips-header {
+    background: linear-gradient(135deg, #3b82f6, #60a5fa);
+    color: white;
+    padding: 15px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+}
+
+.tips-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.tips-card {
+    background: white;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.tips-card:hover {
+    transform: translateY(-5px);
+}
+
+.tips-title {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.tips-list {
+    list-style: none;
+    padding: 0;
+}
+
+.tips-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.tips-list i {
+    font-size: 16px;
+    margin-top: 3px;
+}
+
+.do i {
+    color: #16a34a;
+}
+
+.dont i {
+    color: #dc2626;
+}
+
+/* Responsive */
+@media(max-width: 900px){
+    .tips-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+
+<!-- <div class="top-bar">
+<h5>Smart Tips</h5>
+<span style="color:#2563eb;">WiFi Guide</span>
+</div> -->
+
+<div class="tips-header">
+<h4>SMART TIPS – DO’S & DON’TS (WiFi Users)</h4>
+<p style="margin:0;">Follow these best practices to improve speed, security, and performance of your WiFi network.</p>
+</div>
+
+<div class="tips-container">
+
+<!-- DO's -->
+<div class="tips-card do">
+<div class="tips-title">
+<i class="bi bi-check-circle-fill"></i> DO’s (Best Practices)
+</div>
+
+<ul class="tips-list">
+<li><i class="bi bi-router-fill"></i> Place your WiFi router in a central location for better coverage</li>
+<li><i class="bi bi-box-arrow-up"></i> Keep your router elevated (table/shelf), not on the floor</li>
+<li><i class="bi bi-shield-lock-fill"></i> Use a strong password to secure your network</li>
+<li><i class="bi bi-arrow-repeat"></i> Restart your router once a week for better performance</li>
+<li><i class="bi bi-cloud-arrow-up-fill"></i> Update router firmware regularly for security & speed</li>
+<li><i class="bi bi-wifi"></i> Use 5GHz band for faster speeds (nearby devices)</li>
+<li><i class="bi bi-people-fill"></i> Limit connected devices for better performance</li>
+</ul>
+
+</div>
+
+<!-- DON'Ts -->
+<div class="tips-card dont">
+<div class="tips-title">
+<i class="bi bi-x-circle-fill"></i> DON’Ts (Avoid These)
+</div>
+
+<ul class="tips-list">
+<li><i class="bi bi-exclamation-triangle-fill"></i> Don’t place router near walls, metal objects, or water tanks</li>
+<li><i class="bi bi-person-x-fill"></i> Don’t share your WiFi password with unknown users</li>
+<li><i class="bi bi-door-closed-fill"></i> Don’t keep router inside closed cabinets</li>
+<li><i class="bi bi-diagram-3-fill"></i> Don’t overload network with too many devices</li>
+<li><i class="bi bi-speedometer2"></i> Don’t ignore slow speed issues (check usage or upgrade plan)</li>
+<li><i class="bi bi-hdd-network-fill"></i> Don’t use outdated routers (affects speed & stability)</li>
+<li><i class="bi bi-tv-fill"></i> Don’t keep router near microwave or TV (interference)</li>
+</ul>
+
+</div>
+
+</div>
+
+{% endblock %}

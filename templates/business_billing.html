@@ -1,0 +1,52 @@
+{% extends "base_business.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <h2>Billing & Payments</h2>
+    <p style="color:gray;">Manage your subscriptions and invoices</p>
+
+    <div style="margin-top:25px;">
+
+        {% for sub in subscriptions %}
+
+        <div class="card" style="margin-bottom:20px;">
+
+            <h3>{{ sub.plan_name }}</h3>
+
+            <p><b>Price:</b> {{ sub.price }}</p>
+            <p><b>Start:</b> {{ sub.start_date }}</p>
+            <p><b>End:</b> {{ sub.end_date }}</p>
+
+            {% if sub.status == "active" %}
+                <span style="background:#dcfce7; color:#16a34a; padding:5px 10px; border-radius:10px;">
+                    Active
+                </span>
+            {% else %}
+                <span style="background:#fee2e2; color:#dc2626; padding:5px 10px; border-radius:10px;">
+                    Expired
+                </span>
+            {% endif %}
+
+            <div style="margin-top:15px;">
+
+                {% if sub.status == "expired" %}
+                    <a href="/buy-plan/starter">
+                        <button style="background:#2563eb; color:white; border:none; padding:8px 14px; border-radius:8px;">
+                            Renew Plan
+                        </button>
+                    </a>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

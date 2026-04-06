@@ -1,0 +1,164 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+.ekyc-header {
+    background: linear-gradient(135deg, #3b82f6, #60a5fa);
+    padding: 20px;
+    border-radius: 20px;
+    color: white;
+    margin-bottom: 20px;
+}
+
+/* MAIN GRID */
+.ekyc-container {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 20px;
+}
+
+/* CARD */
+.ekyc-card {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+/* STEPS */
+.steps {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.step i {
+    font-size: 20px;
+    color: #2563eb;
+}
+
+/* BUTTON */
+.ekyc-btn {
+    margin-top: 20px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 14px;
+    width: 100%;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* STATUS */
+.status-box {
+    background: #f1f5f9;
+    padding: 15px;
+    border-radius: 15px;
+    margin-top: 15px;
+}
+
+.status-box span {
+    color: #f59e0b;
+    font-weight: 500;
+}
+
+/* RIGHT SIDE INFO */
+.info-box {
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 20px;
+}
+
+.info-box ul {
+    padding-left: 18px;
+}
+
+.info-box li {
+    margin-bottom: 10px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px){
+    .ekyc-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+</style>
+
+<div class="ekyc-header">
+<h4>eKYC Verification</h4>
+<p style="margin:0;">Complete your identity verification to unlock full services</p>
+</div>
+
+<div class="ekyc-container">
+
+<!-- LEFT SIDE -->
+<div class="ekyc-card">
+
+<h5>Start Your eKYC</h5>
+<p style="color:#555;">Verify your identity quickly and securely using our eKYC process.</p>
+
+<div class="steps">
+
+<div class="step">
+<i class="bi bi-person-badge"></i>
+<span>Enter your basic details</span>
+</div>
+
+<div class="step">
+<i class="bi bi-file-earmark-text"></i>
+<span>Complete verification</span>
+</div>
+
+<div class="step">
+<i class="bi bi-shield-check"></i>
+<span>Get verified instantly</span>
+</div>
+
+</div>
+
+<!-- BUTTON -->
+<a href="#" id="ekycLink">
+<button class="ekyc-btn">Start eKYC Verification</button>
+</a>
+
+<div class="status-box">
+Status: <span>Pending Verification</span>
+</div>
+
+</div>
+
+<!-- RIGHT SIDE -->
+<div class="info-box">
+
+<h5>Why eKYC?</h5>
+
+<ul>
+<li>Quick and paperless verification</li>
+<li>Secure and government-compliant process</li>
+<li>Unlock full access to services</li>
+<li>Improves account security</li>
+</ul>
+
+</div>
+
+</div>
+
+<script>
+/* FUTURE LINK REPLACEMENT */
+document.getElementById("ekycLink").onclick = function(){
+    alert("eKYC link will be added here soon");
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,125 @@
+{% extends "base_business.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <!-- 🔥 PROFILE ALERT (ONLY ADDITION) -->
+    {% if not profile_complete %}
+    <div style="background:#fff7ed; border:1px solid #fdba74; padding:15px; border-radius:10px; margin-bottom:20px;">
+
+        <b style="color:#ea580c;">Complete your business profile</b>
+
+        <p style="margin:5px 0; color:#9a3412;">
+            Please fill all required details to continue using services.
+        </p>
+
+        <a href="/business_profile">
+            <button style="background:#ea580c; color:white; border:none; padding:8px 14px; border-radius:8px;">
+                Complete Now
+            </button>
+        </a>
+
+    </div>
+    {% endif %}
+    <!-- 🔥 END -->
+
+    <!-- HEADER -->
+    <div style="margin-bottom:25px;">
+        <h2 style="margin:0;">Hi, {{ name }}!</h2>
+        <p style="color:gray; margin-top:5px;">
+    Last login: {{ last_login.strftime('%d %b %Y, %I:%M %p') if last_login else 'First login' }}
+</p>
+    </div>
+
+    <!-- GRID -->
+    <div style="display:grid; grid-template-columns: 2.3fr 1fr; gap:15px;">
+
+        <!-- LEFT -->
+        <div>
+
+            <!-- TOP CARD -->
+            <!-- <div class="card" style="background:#eef2ff;">
+                <h4>Thank you for choosing us!</h4>
+                <p>You have successfully purchased your plan.</p>
+
+                <button style="background:#2563eb; color:white; border:none; padding:8px 16px; border-radius:20px;">
+                    Upload document
+                </button>
+            </div> -->
+
+            <div style="height:20px;"></div>
+
+            <!-- SERVICES -->
+            <div class="card">
+
+                <h4>Services</h4>
+
+                <div class="flex" style="margin-top:15px;">
+
+                    <div class="stat">
+                        <b>1</b><br>Active
+                    </div>
+
+                    <div class="stat">
+                        <b>0</b><br>Pending
+                    </div>
+
+                    <div class="stat">
+                        <b>0</b><br>Suspended
+                    </div>
+
+                </div>
+
+                <div style="height:15px;"></div>
+
+                <p>10001 PLAN</p>
+                <small>Active: 1</small>
+
+            </div>
+
+            <div style="height:20px;"></div>
+
+            <!-- ORDER -->
+            <div class="card">
+                <h4>Order summary</h4>
+
+                <p>10001 Plan - Completed</p>
+                <p>10001 Plan - In Progress</p>
+            </div>
+
+        </div>
+
+        <!-- RIGHT -->
+        <div>
+
+            <!-- QR -->
+            <div class="card">
+                <h4>App is here!</h4>
+
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=SmartApp">
+
+                <p style="font-size:12px;">Scan to download app</p>
+            </div>
+
+            <div style="height:20px;"></div>
+
+            <!-- QUICK LINKS -->
+            <div class="card">
+                <h4>Quick Links</h4>
+
+                <div style="margin-top:10px; line-height:2;">
+                    <p>Run Diagnostics →</p>
+                    <p>Create request →</p>
+                    <p>Request status →</p>
+                    <p>Invoice history →</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

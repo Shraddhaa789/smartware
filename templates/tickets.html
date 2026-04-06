@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+
+.ticket-header {
+    background: linear-gradient(135deg, #3b82f6, #60a5fa);
+    padding: 20px;
+    border-radius: 20px;
+    color: white;
+    margin-bottom: 20px;
+}
+
+/* LAYOUT */
+.ticket-container {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 20px;
+}
+
+/* CARD */
+.ticket-card {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+}
+
+/* INPUT */
+.ticket-card input,
+.ticket-card textarea,
+.ticket-card select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    margin-bottom: 10px;
+}
+
+/* BUTTON */
+.btn-main {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* TICKET ITEM */
+.ticket-item {
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 10px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* LEFT */
+.ticket-left {
+    max-width: 70%;
+}
+
+.ticket-title {
+    font-weight: 600;
+}
+
+/* RIGHT */
+.ticket-right {
+    text-align: right;
+}
+
+/* STATUS */
+.status {
+    display: inline-block;
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+}
+
+.status.open { background:#dbeafe; color:#1d4ed8; }
+.status.progress { background:#fef3c7; color:#b45309; }
+.status.closed { background:#dcfce7; color:#166534; }
+
+/* BUTTON */
+.cancel-btn {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .ticket-container {
+        grid-template-columns: 1fr;
+    }
+
+    .ticket-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ticket-right {
+        margin-top: 10px;
+        text-align: left;
+    }
+}
+
+</style>
+
+<div class="ticket-header">
+<h4>Support Tickets</h4>
+<p style="margin:0;">Raise and manage your issues</p>
+</div>
+
+<div class="ticket-container">
+
+<!-- LEFT: FORM -->
+<div class="ticket-card">
+
+<h5>Raise a Ticket</h5>
+
+<form action="/add_ticket" method="POST">
+
+<input type="text" name="title" placeholder="Issue Title" required>
+
+<select name="category">
+<option>Internet Issue</option>
+<option>Billing</option>
+<option>Technical</option>
+<option>Other</option>
+</select>
+
+<textarea name="description" rows="4" placeholder="Describe your issue..." required></textarea>
+
+<button class="btn-main">Submit Ticket</button>
+
+</form>
+
+</div>
+
+<!-- RIGHT: TICKETS -->
+<div class="ticket-card">
+
+<h5>Your Tickets</h5>
+
+{% for t in tickets %}
+<div class="ticket-item">
+
+    <div class="ticket-left">
+        <div class="ticket-title">{{ t[1] }}</div>
+        <div>{{ t[2] }}</div>
+        <small>{{ t[3] }}</small>
+    </div>
+
+    <div class="ticket-right">
+        <span class="status {{ t[4] }}">
+            {{ t[4].upper() }}
+        </span><br>
+
+        <a href="/delete_ticket/{{ t[0] }}">
+            <button class="cancel-btn">Withdraw</button>
+        </a>
+    </div>
+
+</div>
+{% else %}
+<p>No tickets yet</p>
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endblock %}

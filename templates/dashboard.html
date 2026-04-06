@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="top-bar">
+<h5>Welcome, {{name}}</h5>
+<span style="color:#2563eb;">Smart Dashboard</span>
+</div>
+
+<div class="plan-card">
+<h4>Your Current Plan</h4>
+<p>Premium Fiber - 100 Mbps</p>
+<div style="display:flex; justify-content:space-between;">
+<span>Valid till: 30 Sept 2026</span>
+<span>₹799/month</span>
+</div>
+</div>
+
+<div class="grid">
+
+<div class="card-box"><i class="bi bi-shield-check"></i> Start eKYC</div>
+<div class="card-box"><i class="bi bi-list-ul"></i> View Plans</div>
+<div class="card-box"><i class="bi bi-person-plus"></i> Add Subscriber</div>
+<div class="card-box"><i class="bi bi-ticket"></i> My Tickets</div>
+<div class="card-box"><i class="bi bi-chat"></i> Support</div>
+<div class="card-box"><i class="bi bi-lightbulb"></i> Tips</div>
+
+</div>
+
+{% endblock %}

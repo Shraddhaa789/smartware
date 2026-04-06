@@ -1,0 +1,19 @@
+Flask
+psycopg2-binary
+
+
+
+# 🔥 EMAIL CONFIG (PUT YOUR VALUES)
+EMAIL_ADDRESS = "emailverifierdontreply@gmail.com"
+EMAIL_PASSWORD = "tuos yabb oxxw bqrs"
+
+
+CREATE TABLE subscriptions (
+    id SERIAL PRIMARY KEY,
+    user_id INT,
+    plan_name VARCHAR(100),
+    price VARCHAR(50),
+    start_date DATE,
+    end_date DATE,
+    status VARCHAR(20)
+);

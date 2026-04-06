@@ -1,0 +1,189 @@
+{% extends "base_business.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h2>Business Support Center</h2>
+        <p>Manage issues and request custom services</p>
+    </div>
+
+    <!-- GRID -->
+    <div class="grid">
+
+        <!-- LEFT SIDE -->
+        <div>
+
+            <!-- TICKET -->
+            <div class="card">
+                <h4>Raise Support Ticket</h4>
+
+                <form action="/add_business_service_request" method="POST">
+                    <input type="text" name="title" placeholder="Issue Title" required class="input">
+
+                    <select name="category" class="input">
+                        <option>Internet Issue</option>
+                        <option>Billing</option>
+                        <option>Technical</option>
+                        <option>Installation</option>
+                    </select>
+
+                    <textarea name="description" placeholder="Describe your issue..." required class="input"></textarea>
+
+                    <button class="btn">Submit Ticket</button>
+                </form>
+            </div>
+
+            <!-- CUSTOM REQUEST -->
+            <div class="card">
+                <h4> Request Custom Service</h4>
+
+                <form action="/add_custom_request" method="POST">
+
+                    <input type="text" name="service_type" placeholder="Service Type (e.g. Dedicated Line)" required class="input">
+
+                    <textarea name="details" placeholder="Describe your requirement..." required class="input"></textarea>
+
+                    <button class="btn green">Submit Request</button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        <!-- RIGHT SIDE -->
+        <div class="card">
+
+            <h4>📋 Your Activity</h4>
+
+            <!-- TICKETS -->
+            <h5>Tickets</h5>
+
+            {% if tickets %}
+                {% for t in tickets %}
+                <div class="item">
+                    <div class="top">
+                        <b>{{ t[0] }}</b>
+                        <span class="status {{ t[3]|lower }}">{{ t[3] }}</span>
+                    </div>
+                    <small>{{ t[1] }}</small>
+                    <p>{{ t[2] }}</p>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="empty">No tickets yet</p>
+            {% endif %}
+
+            <hr>
+
+            <!-- REQUESTS -->
+            <h5>Service Requests</h5>
+
+            {% if requests %}
+                {% for r in requests %}
+                <div class="item">
+                    <div class="top">
+                        <b>{{ r[0] }}</b>
+                        <span class="status {{ r[2]|lower }}">{{ r[2] }}</span>
+                    </div>
+                    <p>{{ r[1] }}</p>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="empty">No requests yet</p>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+
+/* HEADER */
+.header p {
+    color:#6b7280;
+}
+
+/* GRID */
+.grid {
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:20px;
+}
+
+/* CARD */
+.card {
+    background:white;
+    padding:20px;
+    border-radius:14px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.05);
+    margin-bottom:20px;
+}
+
+/* INPUT */
+.input {
+    width:100%;
+    padding:10px;
+    border-radius:10px;
+    border:1px solid #ddd;
+    margin-bottom:12px;
+}
+
+/* BUTTON */
+.btn {
+    width:100%;
+    padding:10px;
+    border:none;
+    background:#2563eb;
+    color:white;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.btn.green {
+    background:#16a34a;
+}
+
+/* ITEM */
+.item {
+    padding:10px;
+    border-bottom:1px solid #eee;
+}
+
+/* TOP */
+.top {
+    display:flex;
+    justify-content:space-between;
+}
+
+/* STATUS */
+.status {
+    padding:4px 10px;
+    border-radius:12px;
+    font-size:12px;
+}
+
+.status.pending {
+    background:#fef3c7;
+    color:#92400e;
+}
+
+.status.resolved {
+    background:#dcfce7;
+    color:#166534;
+}
+
+/* EMPTY */
+.empty {
+    color:gray;
+    font-size:14px;
+}
+
+</style>
+
+{% endblock %}

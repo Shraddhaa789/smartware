@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: #f5f7fb;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    height: 60px;
+    width: 100%;
+    background: #1d4ed8;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 25px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+}
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.navbar-left img {
+    height: 40px;
+}
+
+.navbar-right i {
+    margin-left: 20px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    width: 210px;
+    height: calc(100vh - 60px);
+    background: white;
+    position: fixed;
+    top: 60px;
+    left: 0;
+    border-right: 1px solid #eee;
+    padding: 20px 15px;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    color: #1e293b;
+    text-decoration: none;
+    margin-bottom: 10px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.sidebar a.active,
+.sidebar a:hover {
+    background: #e0ecff;
+    color: #1d4ed8;
+}
+
+/* ===== MAIN ===== */
+.main {
+    margin-left: 210px;
+    margin-top: 60px;
+    padding: 30px 40px;
+    min-height: calc(100vh - 60px);
+}
+
+/* ===== CONTAINER ===== */
+.container {
+    max-width: 1550px;
+    margin: auto;
+}
+
+/* ===== CARD ===== */
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    border: 1px solid #eee;
+}
+
+/* ===== FLEX ===== */
+.flex {
+    display: flex;
+    gap: 15px;
+}
+
+.stat {
+    flex: 1;
+    background: #f9fafb;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="navbar-left">
+        <img src="/static/images/logo4.png">
+        <b>Business</b>
+    </div>
+
+    <div class="navbar-right">
+        <i class="bi bi-search"></i>
+        <i class="bi bi-question-circle"></i>
+        <i class="bi bi-bell"></i>
+        <i class="bi bi-person-circle"></i>
+    </div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <a href="/business-dashboard" class="{% if active=='dashboard' %}active{% endif %}">
+        <i class="bi bi-house"></i> Home
+    </a>
+
+    <a href="/business-billing">
+        <i class="bi bi-receipt"></i> Bill & Pay
+    </a>
+
+    <a href="/business-services">
+        <i class="bi bi-box"></i> Services
+    </a>
+
+    <a href="/business_service_request">
+        <i class="bi bi-ticket"></i> Service Request
+    </a>
+
+    <a href="/business_profile">
+        <i class="bi bi-person"></i> Account
+    </a>
+
+    <a href="/business_support">
+        <i class="bi bi-headset"></i> Support
+    </a>
+
+    <a href="/logout" style="margin-top:20px; color:#dc2626;">
+        <i class="bi bi-box-arrow-right"></i> Logout
+    </a>
+
+</div>
+
+<!-- MAIN -->
+<div class="main">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

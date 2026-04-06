@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Location Feasibility</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Font (Jio-like) -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- Leaflet -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<!-- Icons -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: #eef5ff;
+}
+
+/* HEADER */
+.header {
+    padding: 15px 25px;
+    background: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+}
+
+.dashboard-btn {
+    background: #2563eb;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* LAYOUT */
+.container {
+    display: flex;
+    height: calc(100vh - 60px);
+}
+
+/* MAP */
+.map-section {
+    width: 65%;
+    padding: 20px;
+}
+
+#map {
+    height: 100%;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* FORM */
+.form-section {
+    width: 35%;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+}
+
+.card {
+    width: 100%;
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* INPUT */
+.input-group {
+    display: flex;
+    align-items: center;
+    background: #f1f5f9;
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+.input-group i {
+    margin-right: 10px;
+    color: #2563eb;
+}
+
+.input-group input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.03);
+}
+
+/* RESULT */
+.result {
+    margin-top: 15px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+
+    .container {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .map-section {
+        width: 100%;
+        height: 300px;
+        padding: 10px;
+    }
+
+    #map {
+        height: 300px;
+    }
+
+    .form-section {
+        width: 100%;
+        padding: 15px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div>
+        <i class="bi bi-geo-alt-fill"></i> Location & Feasibility Check
+    </div>
+
+    <a href="/dashboard" class="dashboard-btn">
+        <i class="bi bi-arrow-left"></i> Dashboard
+    </a>
+</div>
+
+<div class="container">
+
+    <!-- MAP -->
+    <div class="map-section">
+        <div id="map"></div>
+    </div>
+
+    <!-- FORM -->
+    <div class="form-section">
+
+        <div class="card">
+
+            <h5 style="margin-bottom:20px;">
+                <i class="bi bi-map"></i> Check Availability
+            </h5>
+
+            <div class="input-group">
+                <i class="bi bi-building"></i>
+                <input type="text" id="district" placeholder="District">
+            </div>
+
+            <div class="input-group">
+                <i class="bi bi-pin-map"></i>
+                <input type="text" id="pincode" placeholder="Enter Pincode">
+            </div>
+
+            <div class="input-group">
+                <i class="bi bi-geo"></i>
+                <input type="text" id="area" placeholder="Area Name" readonly>
+            </div>
+
+            <button onclick="checkAvailability()">
+                <i class="bi bi-search"></i> Check Availability
+            </button>
+
+            <div class="result" id="result"></div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* MAP INIT */
+var map = L.map('map').setView([18.5204, 73.8567], 12);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap'
+}).addTo(map);
+
+var marker;
+
+/* MAP CLICK */
+map.on('click', function(e) {
+
+    // ✅ RESET RESULT
+    document.getElementById("result").innerHTML = "";
+
+    let lat = e.latlng.lat;
+    let lon = e.latlng.lng;
+
+    if(marker) map.removeLayer(marker);
+
+    marker = L.marker([lat, lon]).addTo(map);
+
+    fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}`)
+    .then(res => res.json())
+    .then(data => {
+
+        let addr = data.address;
+
+        document.getElementById("area").value =
+            addr.neighbourhood || addr.suburb || addr.village || "";
+
+        // ✅ FIXED DISTRICT
+        document.getElementById("district").value =
+            addr.state_district || addr.city || addr.county || "";
+
+        document.getElementById("pincode").value =
+            addr.postcode || "";
+    });
+
+});
+
+/* PINCODE INPUT */
+document.getElementById("pincode").addEventListener("input", function() {
+
+    // ✅ RESET RESULT
+    document.getElementById("result").innerHTML = "";
+
+    let pincode = this.value;
+
+    if(pincode.length === 6){
+
+        fetch(`https://api.postalpincode.in/pincode/${pincode}`)
+        .then(res => res.json())
+        .then(data => {
+
+            if(data[0].Status === "Success"){
+
+                let po = data[0].PostOffice[0];
+
+                document.getElementById("area").value = po.Name;
+                document.getElementById("district").value = po.District;
+
+                let location = po.Name + ", " + po.District;
+
+                fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${location}`)
+                .then(res => res.json())
+                .then(loc => {
+
+                    if(loc.length > 0){
+
+                        let lat = loc[0].lat;
+                        let lon = loc[0].lon;
+
+                        map.setView([lat, lon], 14);
+
+                        if(marker) map.removeLayer(marker);
+
+                        marker = L.marker([lat, lon]).addTo(map);
+                    }
+                });
+            }
+        });
+    }
+});
+
+/* CHECK */
+function checkAvailability() {
+
+    let result = document.getElementById("result");
+
+    // 🔄 SHOW LOADING
+    result.innerHTML = "Checking...";
+    result.style.color = "#555";
+
+    let district = document.getElementById("district").value.toLowerCase();
+
+    setTimeout(() => {
+
+        if(district.includes("pune")) {
+            result.innerHTML = "✅ Service Available in Pune";
+            result.style.color = "green";
+        } else {
+            result.innerHTML = "❌ Service Not Available";
+            result.style.color = "red";
+        }
+
+    }, 800); // smooth delay
+
+}
+
+</script>
+
+</body>
+</html>

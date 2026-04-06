@@ -1,0 +1,84 @@
+body {
+    font-family: 'Poppins', sans-serif;
+}
+
+/* NAV CENTER */
+.nav-center {
+    font-size: 14px;
+}
+
+/* NAV LINKS */
+.nav-link-custom {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    position: relative;
+    padding-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* HOVER */
+.nav-link-custom:hover {
+    color: #007bff;
+}
+
+/* ACTIVE */
+.nav-link-custom.active {
+    color: #007bff;
+}
+
+/* UNDERLINE */
+.nav-link-custom.active::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background: #007bff;
+    bottom: 0;
+    left: 0;
+}
+
+/* HERO SLIDES */
+.hero-slide {
+    position: relative;
+    height: 85vh;
+    background: url('https://images.unsplash.com/photo-1581090700227-1e37b190418e') center/cover no-repeat;
+}
+
+/* overlay */
+.hero-slide::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+}
+
+/* text above overlay */
+.hero-slide .container {
+    position: relative;
+    z-index: 2;
+}
+
+/* other slides */
+.hero2 {
+    background: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f') center/cover no-repeat;
+}
+
+.hero3 {
+    background: url('https://images.unsplash.com/photo-1492724441997-5dc865305da7') center/cover no-repeat;
+}
+
+/* text styling */
+.hero-slide h1 {
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+.hero-slide p {
+    font-size: 1.2rem;
+}
